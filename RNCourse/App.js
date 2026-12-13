@@ -1,20 +1,25 @@
 import { StatusBar } from "expo-status-bar";
-import { StyleSheet, Text, View, Button } from "react-native";
+import { StyleSheet, Text, View, Button, TextInput } from "react-native";
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.dummyText}>Hello World</Text>
-      <Button
-        style={{ paddingTop: 10, color: "yellow" }}
-        title="Press Me"
-        onPress={() => alert("Button pressed!")}
-      />
+    <View style={styles.appContainer}>
+      <View >
+        <TextInput placeholder="Enter text here..."></TextInput>
+        <Button title="Add Goal" onPress={() => alert("Button Clicked!")} />
+      </View>
+      <View>
+        <Text>List of Goals </Text>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  appContainer:{
+    padding: 60,
+  }
+  ,
   container: {
     flex: 1,
     backgroundColor: "#fff",
