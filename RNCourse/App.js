@@ -4,8 +4,8 @@ import { StyleSheet, Text, View, Button, TextInput } from "react-native";
 export default function App() {
   return (
     <View style={styles.appContainer}>
-      <View >
-        <TextInput placeholder="Enter text here..."></TextInput>
+      <View style={styles.inputContainer} >
+        <TextInput style={styles.textInput} placeholder="Enter text here..."></TextInput>
         <Button title="Add Goal" onPress={() => alert("Button Clicked!")} />
       </View>
       <View>
@@ -32,4 +32,16 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "black",
   },
+  inputContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  textInput : {
+    borderWidth: 1,
+    borderColor: "black",
+    width: "80%",
+    padding: 8,
+    marginRight: 8,
+  }
 });
