@@ -1,17 +1,17 @@
 import { StatusBar } from "expo-status-bar";
-import {useState} from "react";
+import { useState } from "react";
 import { StyleSheet, Text, View, Button, TextInput } from "react-native";
 
 export default function App() {
-
-  const [enteredGoalText, setEnteredGoalText] = useState(''); 
+  const [enteredGoalText, setEnteredGoalText] = useState("");
+  const [courseGoals, setCourseGoals] = useState([]);
 
   function goalInputHandler(enteredText) {
     setEnteredGoalText(enteredText);
   }
 
   function addGoalHandler() {
-    console.log(enteredGoalText);
+    setCourseGoals((currentGoals) => [...currentGoals, enteredGoalText]);
   }
   return (
     <View style={styles.appContainer}>
@@ -23,8 +23,12 @@ export default function App() {
         ></TextInput>
         <Button title="Add Goal" onPress={addGoalHandler} />
       </View>
-      <View>
-        <Text>List of Goals </Text>
+      <View style={styles.goalsContainer}>
+        {courseGoals.map((goal) => (
+          <View style={styles.goalItem} key={goal}>
+            <Text style={styles.goalText}>{goal}</Text>
+          </View>
+        ))}
       </View>
     </View>
   );
@@ -32,6 +36,7 @@ export default function App() {
 
 const styles = StyleSheet.create({
   appContainer: {
+      flex: 1,
     paddingTop: 70,
     paddingHorizontal: 20,
   },
@@ -59,4 +64,25 @@ const styles = StyleSheet.create({
     padding: 8,
     marginRight: 8,
   },
+  goalsContainer: {
+    flex:5
+  },  
+  goalItem: {
+  backgroundColor: "#050000",
+  padding: 15,
+  borderRadius: 10,
+  marginBottom: 12,
+
+  // Shadow
+  elevation: 3,
+  shadowColor: "#000",
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.2,
+  shadowRadius: 4,
+},
+  goalText: {
+  color: "#ffffff",
+  fontSize: 16,
+  fontWeight: "600",
+},
 });
