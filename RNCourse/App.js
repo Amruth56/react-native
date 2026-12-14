@@ -1,12 +1,27 @@
 import { StatusBar } from "expo-status-bar";
+import {useState} from "react";
 import { StyleSheet, Text, View, Button, TextInput } from "react-native";
 
 export default function App() {
+
+  const [enteredGoalText, setEnteredGoalText] = useState(''); 
+
+  function goalInputHandler(enteredText) {
+    setEnteredGoalText(enteredText);
+  }
+
+  function addGoalHandler() {
+    console.log(enteredGoalText);
+  }
   return (
     <View style={styles.appContainer}>
-      <View style={styles.inputContainer} >
-        <TextInput style={styles.textInput} placeholder="Enter text here..."></TextInput>
-        <Button title="Add Goal" onPress={() => alert("Button Clicked!")} />
+      <View style={styles.inputContainer}>
+        <TextInput
+          style={styles.textInput}
+          placeholder="Enter text here..."
+          onChangeText={goalInputHandler}
+        ></TextInput>
+        <Button title="Add Goal" onPress={addGoalHandler} />
       </View>
       <View>
         <Text>List of Goals </Text>
@@ -16,10 +31,10 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  appContainer:{
-    padding: 60,
-  }
-  ,
+  appContainer: {
+    paddingTop: 70,
+    paddingHorizontal: 20,
+  },
   container: {
     flex: 1,
     backgroundColor: "#fff",
@@ -37,11 +52,11 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
   },
-  textInput : {
+  textInput: {
     borderWidth: 1,
     borderColor: "black",
-    width: "80%",
+    width: "70%",
     padding: 8,
     marginRight: 8,
-  }
+  },
 });
