@@ -1,9 +1,5 @@
-import { Text, View,SafeAreaView } from "react-native";
+import { Redirect } from "expo-router";
 
 export default function Index() {
-  return (
-    <SafeAreaView className="flex-1 bg-black">
-      <Text>hii</Text>
-    </SafeAreaView>
-  );
+  return <Redirect href="/(root)/(tabs)" />;
 }
